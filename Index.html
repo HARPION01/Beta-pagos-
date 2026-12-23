@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARPION SOFTWARE &amp; TECHNOLOGY — Prueba de Pagos</title>
+  <style>
+    :root {
+      --bg-ink: #12100e;
+      --card-surface: rgba(24, 21, 18, 0.88);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.35);
+      --text-main: #f4efe6;
+      --text-muted: #c7beae;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-ink);
+      /* Estilo pintura japonesa / lavada de tinta + bruma cálida */
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(168, 128, 68, 0.12), transparent 50%),
+        linear-gradient(165deg, rgba(16, 14, 12, 0.92), rgba(31, 26, 21, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-surface);
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid var(--gold-soft);
+      padding: 6px;
+      background: rgba(12, 10, 8, 0.7);
+      margin-bottom: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(12, 10, 8, 0.75);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+    }
+
+    .wallets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .wallet-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(34, 29, 24, 0.85);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .wallet-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .wallet-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+
+    .wallet-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed var(--gold-soft);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <header class="brand">
+      <img src="./logo-harpion.png" alt="Logo HARPION SOFTWARE & TECHNOLOGY" />
+      <h1>HARPION SOFTWARE &amp; TECHNOLOGY</h1>
+      <p>Elige tu billetera para continuar con el pago</p>
+    </header>
+
+    <div class="field">
+      <label for="monto">Monto de prueba (COP)</label>
+      <input id="monto" type="number" min="100" step="100" value="25000" />
+    </div>
+
+    <section class="wallets" aria-label="Billeteras disponibles">
+      <a class="wallet-btn" href="#" data-wallet="Nequi">
+        <span class="wallet-name">Nequi</span>
+        <span class="wallet-meta">Llave / Celular: 300 000 0000</span>
+      </a>
+      <a class="wallet-btn" href="#" data-wallet="Bancolombia">
+        <span class="wallet-name">Bancolombia</span>
+        <span class="wallet-meta">Transferencia / Bre-B</span>
+      </a>
+      <a class="wallet-btn" href="#" data-wallet="Nu">
+        <span class="wallet-name">Nu</span>
+        <span class="wallet-meta">Cuenta / Depósito</span>
+      </a>
+      <a class="wallet-btn" href="#" data-wallet="Daviplata">
+        <span class="wallet-name">Daviplata</span>
+        <span class="wallet-meta">Transferencia rápida</span>
+      </a>
+    </section>
+
+    <div class="status" id="status">
+      Modo prueba activo: cambia los datos de cuenta en el script antes de publicar.
+    </div>
+  </main>
+
+  <script>
+    const cuentas = {
+      Nequi: "3000000000",
+      Bancolombia: "000-000000-00",
+      Nu: "0000000000",
+      Daviplata: "3000000000"
+    };
+
+    const montoInput = document.getElementById("monto");
+    const statusBox = document.getElementById("status");
+
+    document.querySelectorAll(".wallet-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const wallet = btn.dataset.wallet;
+        const monto = Number(montoInput.value || 0).toLocaleString("es-CO");
+        const destino = cuentas[wallet];
+
+        if (navigator.clipboard && destino) {
+          navigator.clipboard.writeText(destino).catch(() => {});
+        }
+
+        statusBox.textContent =
+          `Seleccionaste ${wallet} por $${monto} COP. Dato de prueba copiado: ${destino}.`;
+      });
+    });
+  </script>
+</body>
+</html>
